@@ -109,13 +109,24 @@ require('lazy').setup({
           { name = "buffer" },
         },
         mapping = cmp.mapping.preset.insert({
-          ["<Tab>"] = vim.schedule_wrap(function(fallback)
+          ["<Tab>"] = cmp.mapping(vim.schedule_wrap(function(fallback)
             if cmp.visible() and has_words_before() then
               cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
+            elseif vim.fn["vsnip#jumpable"](1) == 1 then
+              vim.api.nvim_feedkeys(vim.keycode("<Plug>(vsnip-jump-next)"), "", false)
             else
               fallback()
             end
-          end),
+          end), { "i", "s" }),
+          ["<S-Tab>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+              cmp.select_prev_item({ behavior = cmp.SelectBehavior.Select })
+            elseif vim.fn["vsnip#jumpable"](-1) == 1 then
+              vim.api.nvim_feedkeys(vim.keycode("<Plug>(vsnip-jump-prev)"), "", false)
+            else
+              fallback()
+            end
+          end, { "i", "s" }),
           ["<C-p>"] = cmp.mapping.select_prev_item(),
           ["<C-n>"] = cmp.mapping.select_next_item(),
           ['<C-l>'] = cmp.mapping.complete(),
