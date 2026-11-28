@@ -292,7 +292,7 @@ vim.filetype.add({
 vim.keymap.set('n', '<F2>', ':NvimTreeToggle<CR>', { silent = true })
 
 -- LSP
-vim.diagnostic.config({ virtual_text = false })
+vim.diagnostic.config({ virtual_text = { current_line = true } })
 
 -- neotest
 vim.keymap.set('n', '<leader>rc', function ()
