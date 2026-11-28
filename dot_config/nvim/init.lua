@@ -104,9 +104,9 @@ require('lazy').setup({
           end,
         },
         sources = {
-          { name = "nvim_lsp", group_index = 2 },
-          { name = "path", group_index = 2 },
-          { name = "buffer" },
+          { name = "nvim_lsp", group_index = 1 },
+          { name = "path", group_index = 1 },
+          { name = "buffer", group_index = 2 },
         },
         mapping = cmp.mapping.preset.insert({
           ["<Tab>"] = cmp.mapping(vim.schedule_wrap(function(fallback)
