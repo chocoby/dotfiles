@@ -176,7 +176,7 @@ require('lazy').setup({
       "nvim-lua/plenary.nvim",
       "antoinemadec/FixCursorHold.nvim",
       "olimorris/neotest-rspec",
-      "nvim-neotest/neotest-go",
+      { "fredrikaverpil/neotest-golang", version = "*" },
     }
   },
   { "vim-ruby/vim-ruby" },
@@ -541,8 +541,9 @@ vim.keymap.set('n', 'S', '<Plug>(leap-from-window)')
 -- [[ Neotest ]]
 require("neotest").setup({
   adapters = {
-    require("neotest-go")({
-      args = { "-count=1" },
+    require("neotest-golang")({
+      runner = "gotestsum",
+      go_test_args = { "-v", "-count=1" },
     }),
     require("neotest-rspec")({
       rspec_cmd = function()
