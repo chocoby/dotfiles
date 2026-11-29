@@ -1,4 +1,5 @@
 [tools]
+"github:chocoby/timeout" = "latest"
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 "go:gotest.tools/gotestsum" = "latest"
