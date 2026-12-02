@@ -12,7 +12,8 @@ run = "chezmoi update"
 
 [tasks."update:tools"]
 description = "Update mise-managed tools and prune unused versions"
-run = ["mise upgrade", "mise prune --yes"]
+# Exclude tools whose sigstore verification fails on the Homebrew build until https://github.com/jdx/mise/issues/16409 is fixed
+run = ["mise upgrade --exclude pnpm --exclude npm:oh-my-claude-sisyphus", "mise prune --yes"]
 
 [tasks."update:nvim"]
 description = "Update Neovim plugins using Lazy"
