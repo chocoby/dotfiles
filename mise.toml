@@ -15,8 +15,8 @@ description = "Update mise-managed tools and prune unused versions"
 run = ["mise upgrade", "mise prune --yes"]
 
 [tasks."update:nvim"]
-description = "Update Neovim plugins using Lazy"
-run = "nvim --headless '+Lazy! update' '+TSUpdate' +qa"
+description = "Update Neovim plugins, Tree-sitter parsers, and LSP servers"
+run = "nvim --headless '+Lazy! update' '+TSUpdate' '+MasonUpdate' '+MasonInstall lua-language-server solargraph gopls' +qa"
 
 [tasks.update-all]
 description = "Update system packages, dotfiles, mise tools, and Neovim plugins"
