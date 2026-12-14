@@ -1,0 +1,6 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $settings := include ".chezmoitemplates/claude-settings.json" | mustFromJson -}}
+{{- $current := .chezmoi.stdin | default "{}" | mustFromJson -}}
+{{- /* Keep hook events installed by tools such as Rex. */ -}}
+{{- $_ := merge $settings.hooks (get $current "hooks" | default dict) -}}
+{{ $settings | toPrettyJson }}
