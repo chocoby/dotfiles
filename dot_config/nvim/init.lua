@@ -243,6 +243,9 @@ vim.opt.smartcase = true
 vim.opt.wrapscan = true
 
 -- Clipboard
+if vim.env.TERM == "xterm-rex" then
+  vim.g.clipboard = "osc52"
+end
 vim.opt.clipboard = "unnamedplus"
 
 -- [[ Keymap ]]
