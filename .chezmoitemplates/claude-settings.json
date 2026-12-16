@@ -145,10 +145,5 @@
   "skipAutoPermissionPrompt": true,
   "preferredNotifChannel": "ghostty",
   "agentPushNotifEnabled": true,
-  "advisorModel": "fable",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
-  }
+  "advisorModel": "fable"
 }
