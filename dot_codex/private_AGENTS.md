@@ -16,14 +16,6 @@
 - If the project defines its own commit convention (CONTRIBUTING.md, recent `git log`, commit hooks, etc.), follow it (still one line).
 - Otherwise, use Conventional Commits: `<type>(<scope>): <subject>` (scope optional).
 
-## Development Style
-
-- For behavior changes, follow TDD where practical: explore → Red → Green → Refactor.
-- Verify outcomes before claiming completion; use checks appropriate to the change.
-- Prefer the simplest approach that preserves quality.
-- Consult official documentation when SDK, framework, or API usage is uncertain.
-- Ask focused clarifying questions when ambiguity materially affects the outcome; otherwise proceed with reasonable assumptions.
-
 ## Git Signing and Authentication (1Password)
 
 Git uses 1Password for signing and SSH authentication. If either hangs:
