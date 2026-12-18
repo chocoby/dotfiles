@@ -1,0 +1,5 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := .chezmoi.stdin | default "{}" | mustFromJson -}}
+{{- $approval := dict "hooks" (list (dict "type" "command" "command" "bash ~/.codex/notify.sh approval")) -}}
+{{- $requests := dig "hooks" "PermissionRequest" (list) $current -}}
+{{ $current | setValueAtPath "hooks.PermissionRequest" (append (without $requests $approval) $approval) | toPrettyJson -}}
