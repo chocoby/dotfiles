@@ -8,5 +8,5 @@
     | setValueAtPath "notify" (list "/bin/bash" (printf "%s/.codex/notify.sh" .chezmoi.homeDir) "complete")
     | setValueAtPath "hooks.PermissionRequest" (list (dict "hooks" (list (dict "type" "command" "command" "bash ~/.codex/notify.sh approval"))))
     | setValueAtPath "tui.notifications" false
-    | setValueAtPath "tui.status_line" (list "model-with-reasoning" "git-branch" "context-remaining" "five-hour-limit" "weekly-limit")
+    | setValueAtPath "tui.status_line" (list "model-with-reasoning" "git-branch" "context-remaining" "five-hour-limit" "weekly-limit" "pull-request-number")
     | toToml }}
