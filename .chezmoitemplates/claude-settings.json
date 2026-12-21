@@ -146,6 +146,5 @@
   "remoteControlAtStartup": false,
   "skipAutoPermissionPrompt": true,
   "preferredNotifChannel": "ghostty",
-  "agentPushNotifEnabled": true,
-  "advisorModel": "fable"
+  "agentPushNotifEnabled": true
 }
