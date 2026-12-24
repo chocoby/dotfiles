@@ -1,0 +1,10 @@
+#!/bin/bash
+
+set -ex
+
+# Runs after apply because tpm reads the plugin list from tmux.conf.
+# tmux.conf hash: {{ include "dot_config/tmux/tmux.conf.tmpl" | sha256sum }}
+TPM_PATH=$HOME/.tmux/plugins/tpm
+$TPM_PATH/bin/install_plugins
+$TPM_PATH/bin/clean_plugins
+$TPM_PATH/bin/update_plugins all
