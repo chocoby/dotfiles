@@ -115,7 +115,8 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "node ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud/omc-hud.mjs"
+    "command": "bash ~/.claude/statusline.sh",
+    "refreshInterval": 60
   },
   "enabledPlugins": {
     "oh-my-claudecode@omc": true,
