@@ -22,5 +22,5 @@ mise run update-all
 - **prepare-commit-msg** : Add an issue id to commit comment from parsed branch name with [buranko](https://github.com/chocoby/buranko)
 
   ```sh
-  ln -s ~/src/github.com/chocoby/dotfiles/git/hooks/prepare-commit-msg `pwd`/.git/hooks/
+  ln -s "$(chezmoi source-path)/git/hooks/prepare-commit-msg" .git/hooks/
   ```

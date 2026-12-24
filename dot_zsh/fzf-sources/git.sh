@@ -3,7 +3,9 @@ fzf_git_checkout_branch() {
 }
 
 fzf_git_status_add() {
-  git add -A $(git status --short | fzf | awk '{ print $2 }')
+  local file=$(git status --short | fzf | awk '{ print $2 }')
+  [[ -n "$file" ]] || return
+  git add -A -- "$file"
 }
 
 fzf_git_change_worktree() {

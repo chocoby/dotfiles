@@ -1,5 +1,7 @@
-if [ "$2" == "" ]; then
-    mv $1 $1.tmp
-    echo `buranko -output LinkID -template` > $1
-    cat $1.tmp >> $1
+#!/bin/sh
+
+if [ "$2" = "" ]; then
+    mv "$1" "$1.tmp"
+    echo "$(buranko -output LinkID -template)" > "$1"
+    cat "$1.tmp" >> "$1"
 fi
