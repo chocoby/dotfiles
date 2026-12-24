@@ -1,2 +1,3 @@
+.alacritty.toml
 .claude/commands/notify.sh
 .codex/notify.sh

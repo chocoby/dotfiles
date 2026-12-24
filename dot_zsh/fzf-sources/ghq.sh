@@ -8,4 +8,3 @@ fzf_change_ghq_directory() {
 
 zle -N fzf_change_ghq_directory
 bindkey '^]' fzf_change_ghq_directory
-bindkey 'C-]' fzf_change_ghq_directory
