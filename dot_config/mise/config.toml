@@ -3,7 +3,6 @@
 go = "latest"
 "go:gotest.tools/gotestsum" = "latest"
 node = "lts"
-"npm:oh-my-claude-sisyphus" = "latest"
 pnpm = "latest"
 ruby = "latest"
 

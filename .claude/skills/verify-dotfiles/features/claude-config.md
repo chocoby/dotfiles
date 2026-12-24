@@ -1,6 +1,6 @@
 # Claude Code config
 
-Claude Code reads `~/.claude/`. The repo manages `CLAUDE.md` (private, 0600), `rules/`, `skills/`, `commands/`, the `.omc` config, and `settings.json` through a modify template. The template writes the repo's settings and keeps any `hooks` events that are already in the file, such as hooks that Rex installs.
+Claude Code reads `~/.claude/`. The repo manages `CLAUDE.md` (private, 0600), `rules/`, `skills/`, `commands/`, `statusline.sh`, and `settings.json` through a modify template. The template writes the repo's settings and keeps any `hooks` events that are already in the file, such as hooks that Rex installs.
 
 ## Sub-features
 

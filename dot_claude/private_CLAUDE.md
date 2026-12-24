@@ -21,7 +21,3 @@ Git uses 1Password for signing and SSH authentication. If either hangs:
 - Authentication: continue local work, then retry the network step once at the end.
 
 Report any unfinished steps and ask the user to unlock 1Password if needed. Never disable signing in Git config.
-
-<!-- OMC:IMPORT:START -->
-@CLAUDE-omc.md
-<!-- OMC:IMPORT:END -->

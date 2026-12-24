@@ -119,18 +119,10 @@
     "refreshInterval": 60
   },
   "enabledPlugins": {
-    "oh-my-claudecode@omc": true,
     "superpowers@claude-plugins-official": true,
     "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
-    "omc": {
-      "source": {
-        "source": "git",
-        "url": "https://github.com/Yeachan-Heo/oh-my-claudecode.git"
-      },
-      "autoUpdate": true
-    },
     "cursor-plugins": {
       "source": {
         "source": "github",
