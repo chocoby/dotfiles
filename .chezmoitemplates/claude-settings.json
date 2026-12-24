@@ -120,14 +120,14 @@
   },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
-    "pstack@cursor-plugins": true,
+    "pstack@pstack-claude": true,
     "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
-    "cursor-plugins": {
+    "pstack-claude": {
       "source": {
         "source": "github",
-        "repo": "cursor/plugins"
+        "repo": "michael-denyer/pstack-claude"
       },
       "autoUpdate": true
     },

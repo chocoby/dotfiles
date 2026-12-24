@@ -24,4 +24,7 @@
     | setValueAtPath "marketplaces.ponytail.source_type" "git"
     | setValueAtPath "marketplaces.ponytail.source" "https://github.com/DietrichGebert/ponytail.git"
     | setValueAtPath "plugins.ponytail@ponytail.enabled" true
+    | setValueAtPath "marketplaces.pstack-claude.source_type" "git"
+    | setValueAtPath "marketplaces.pstack-claude.source" "https://github.com/michael-denyer/pstack-claude.git"
+    | setValueAtPath "plugins.pstack@pstack-claude.enabled" true
     | toToml }}
