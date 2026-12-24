@@ -92,11 +92,11 @@
   "hooks": {
     "Notification": [
       {
-        "matcher": "",
+        "matcher": "permission_prompt",
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/commands/notify.sh notification"
+            "command": "~/.local/bin/agent-notify claude approval"
           }
         ]
       }
@@ -107,7 +107,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/commands/notify.sh stop"
+            "command": "~/.local/bin/agent-notify claude complete"
           }
         ]
       }
@@ -138,6 +138,6 @@
   "theme": "dark",
   "remoteControlAtStartup": false,
   "skipAutoPermissionPrompt": true,
-  "preferredNotifChannel": "ghostty",
+  "preferredNotifChannel": "notifications_disabled",
   "agentPushNotifEnabled": true
 }

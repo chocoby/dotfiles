@@ -1,5 +1,7 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- $current := .chezmoi.stdin | default "{}" | mustFromJson -}}
-{{- $approval := dict "hooks" (list (dict "type" "command" "command" "bash ~/.codex/notify.sh approval")) -}}
+{{- $approval := dict "hooks" (list (dict "type" "command" "command" "~/.local/bin/agent-notify codex approval")) -}}
+{{- /* Drop the notification from before the script moved to ~/.local/bin. */ -}}
+{{- $old := dict "hooks" (list (dict "type" "command" "command" "bash ~/.codex/notify.sh approval")) -}}
 {{- $requests := dig "hooks" "PermissionRequest" (list) $current -}}
-{{ $current | setValueAtPath "hooks.PermissionRequest" (append (without $requests $approval) $approval) | toPrettyJson -}}
+{{ $current | setValueAtPath "hooks.PermissionRequest" (append (without $requests $approval $old) $approval) | toPrettyJson -}}

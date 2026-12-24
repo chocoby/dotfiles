@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# Send a desktop notification for a coding agent through the terminal (OSC 9).
+# Usage: agent-notify <claude|codex> <approval|complete>
+#
+# Claude Code hooks run without a controlling terminal, so for claude the
+# sequence is returned as hook output and Claude Code emits it. Codex hooks and
+# its notify command write to the terminal directly.
+
+# Rex already notifies from the status the agents report themselves (OSC 7501).
+if [ "${TERM_PROGRAM-}" = rex ]; then
+    exit 0
+fi
+
+case "$1" in
+    claude) agent='Claude Code' ;;
+    codex) agent='Codex' ;;
+    *) exit 0 ;;
+esac
+
+case "$2" in
+    approval) message="$agent が承認を求めています" ;;
+    complete) message="$agent のタスクが完了しました" ;;
+    *) exit 0 ;;
+esac
+
+if [ "$1" = claude ]; then
+    printf '{"terminalSequence":"\\u001b]9;%s\\u0007"}\n' "$message"
+    exit 0
+fi
+
+if ! { exec 3>/dev/tty; } 2>/dev/null; then
+    exit 0
+fi
+
+if [ -n "${TMUX-}" ]; then
+    printf '\033Ptmux;\033\033]9;%s\007\033\\' "$message" >&3
+else
+    printf '\033]9;%s\007' "$message" >&3
+fi

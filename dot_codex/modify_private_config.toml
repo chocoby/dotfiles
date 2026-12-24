@@ -18,7 +18,7 @@
     | setValueAtPath "approval_policy" "on-request"
     | setValueAtPath "approvals_reviewer" "auto_review"
     | setValueAtPath "sandbox_mode" "workspace-write"
-    | setValueAtPath "notify" (list "/bin/bash" (printf "%s/.codex/notify.sh" .chezmoi.homeDir) "complete")
+    | setValueAtPath "notify" (list (printf "%s/.local/bin/agent-notify" .chezmoi.homeDir) "codex" "complete")
     | setValueAtPath "tui.notifications" false
     | setValueAtPath "tui.status_line" (list "model-with-reasoning" "git-branch" "context-remaining" "five-hour-limit" "weekly-limit" "pull-request-number")
     | toToml }}
