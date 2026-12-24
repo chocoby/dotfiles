@@ -2,8 +2,11 @@
 #!/bin/bash
 
 set -ex
+set -o pipefail
 
-sudo apt update && \
+# Keep steps as separate statements rather than one && chain: `set -e` does not
+# abort on a failure inside an && list, which would skip the rest silently.
+sudo apt update
 sudo apt install -y \
     build-essential \
     fzf \
@@ -23,8 +26,6 @@ if [ "$(getent passwd "$CURRENT_USER" | cut -d: -f7)" != "$ZSH_PATH" ]; then
 fi
 
 # gh
-# Kept as separate statements rather than one && chain: `set -e` does not abort
-# on a failure inside an && list, which would let gh be skipped silently.
 sudo mkdir -p -m 755 /etc/apt/keyrings
 out=$(mktemp)
 wget -nv -O"$out" https://cli.github.com/packages/githubcli-archive-keyring.gpg
@@ -45,13 +46,13 @@ GHQ_URL="https://github.com/x-motemen/ghq/releases/latest/download/ghq_linux_arm
 echo "Unsupported architecture: {{ .chezmoi.arch }}" >&2
 exit 1
 {{ end -}}
-curl -L -o "${TEMP_DIR}/ghq.zip" "${GHQ_URL}"
+curl -fL -o "${TEMP_DIR}/ghq.zip" "${GHQ_URL}"
 unzip -d "${TEMP_DIR}" "${TEMP_DIR}/ghq.zip"
 mv "${TEMP_DIR}"/ghq_linux_*/ghq ~/.local/bin/
 rm -rf "${TEMP_DIR}"
 
 # mise
-curl -sS https://mise.run | sh
+curl -fsS https://mise.run | sh
 
 # tree-sitter CLI
 TEMP_DIR=$(mktemp -d)
@@ -63,7 +64,7 @@ TREE_SITTER_URL="https://github.com/tree-sitter/tree-sitter/releases/latest/down
 echo "Unsupported architecture: {{ .chezmoi.arch }}" >&2
 exit 1
 {{ end -}}
-curl -L -o "${TEMP_DIR}/tree-sitter.gz" "${TREE_SITTER_URL}"
+curl -fL -o "${TEMP_DIR}/tree-sitter.gz" "${TREE_SITTER_URL}"
 gunzip "${TEMP_DIR}/tree-sitter.gz"
 chmod +x "${TEMP_DIR}/tree-sitter"
 rm -f ~/.local/bin/tree-sitter
@@ -85,7 +86,7 @@ NVIM_URL="https://github.com/neovim/neovim/releases/latest/download/nvim-linux-a
 echo "Unsupported architecture: {{ .chezmoi.arch }}" >&2
 exit 1
 {{ end -}}
-curl -L -o nvim.appimage "${NVIM_URL}"
+curl -fL -o nvim.appimage "${NVIM_URL}"
 chmod u+x nvim.appimage
 ./nvim.appimage --appimage-extract
 mv squashfs-root nvim
@@ -93,6 +94,6 @@ rm -f ~/.local/bin/nvim
 ln -s ~/local/AppImage/nvim/usr/bin/nvim ~/.local/bin/nvim
 
 # starship
-curl -sS https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
+curl -fsS https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
 
 {{ end -}}
