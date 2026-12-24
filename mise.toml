@@ -16,7 +16,7 @@ run = ["mise upgrade", "mise prune --yes"]
 
 [tasks."update:nvim"]
 description = "Update Neovim plugins, Tree-sitter parsers, and LSP servers"
-run = "nvim --headless '+Lazy! update' '+TSUpdate' '+MasonUpdate' '+MasonInstall lua-language-server solargraph gopls' +qa"
+run = "nvim --headless '+Lazy! update' \"+lua require('nvim-treesitter').update():wait(300000)\" '+MasonUpdate' '+MasonInstall lua-language-server solargraph gopls' +qa"
 
 [tasks.update-all]
 description = "Update system packages, dotfiles, mise tools, and Neovim plugins"

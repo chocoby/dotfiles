@@ -185,19 +185,10 @@ require('lazy').setup({
     main = "ibl",
     ---@module "ibl"
     ---@type ibl.config
-    opts = function()
-      require("ibl").setup({
-        indent = {
-          char = "|",
-        },
-        scope = {
-          enabled = true,
-          show_start = true,
-          show_end = true,
-          highlight = "Function"
-        }
-      })
-    end
+    opts = {
+      indent = { char = "│" },
+      scope = { show_start = false, show_end = false, highlight = "Function" },
+    },
   },
   {
     "nvim-pack/nvim-spectre",
@@ -251,7 +242,7 @@ vim.opt.clipboard = "unnamedplus"
 -- [[ Keymap ]]
 vim.keymap.set('n', '<Space>', 'jzz', { noremap = true, silent = true })
 vim.keymap.set('i', 'jj', '<ESC>', { silent=true })
-vim.keymap.set('n', '<Esc><Esc>', ':<C-u>set nohlsearch<Return>')
+vim.keymap.set('n', '<Esc><Esc>', '<Cmd>nohlsearch<CR>')
 
 -- Window
 vim.keymap.set('n', '<leader>se', '<C-w>=')
@@ -377,44 +368,18 @@ require('telescope').setup {
 pcall(require('telescope').load_extension, 'fzf')
 
 -- Telescope live_grep in git root
--- Function to find the git root directory based on the current buffer's path
-local function find_git_root()
-  -- Use the current buffer's path as the starting point for the git search
-  local current_file = vim.api.nvim_buf_get_name(0)
-  local current_dir
-  local cwd = vim.fn.getcwd()
-  -- If the buffer is not associated with a file, return nil
-  if current_file == '' then
-    current_dir = cwd
-  else
-    -- Extract the directory from the current file's path
-    current_dir = vim.fn.fnamemodify(current_file, ':h')
-  end
-
-  -- Find the Git root directory from the current file's path
-  local git_root = vim.fn.systemlist('git -C ' .. vim.fn.escape(current_dir, ' ') .. ' rev-parse --show-toplevel')[1]
-  if vim.v.shell_error ~= 0 then
-    print 'Not a git repository. Searching on current working directory'
-    return cwd
-  end
-  return git_root
-end
-
--- Custom live_grep function to search in git root
-local function live_grep_git_root()
-  local git_root = find_git_root()
-  if git_root then
-    require('telescope.builtin').live_grep {
-      search_dirs = { git_root },
-    }
-  end
-end
-
-vim.api.nvim_create_user_command('LiveGrepGitRoot', live_grep_git_root, {})
+vim.api.nvim_create_user_command('LiveGrepGitRoot', function()
+  require('telescope.builtin').live_grep {
+    search_dirs = { vim.fs.root(0, '.git') or vim.fn.getcwd() },
+  }
+end, {})
 
 
 -- Treesitter
-require('nvim-treesitter').install({ 'go', 'lua', 'tsx', 'javascript', 'typescript', 'ruby', 'bash', 'markdown', 'markdown_inline' })
+local parser_install = require('nvim-treesitter').install({ 'go', 'lua', 'tsx', 'javascript', 'typescript', 'ruby', 'bash', 'markdown', 'markdown_inline' })
+if #vim.api.nvim_list_uis() == 0 then
+  parser_install:wait(300000)
+end
 
 -- Enable treesitter highlighting via Neovim built-in
 vim.api.nvim_create_autocmd('FileType', {
@@ -427,48 +392,44 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- Textobjects
 require('nvim-treesitter-textobjects').setup({
-  select = {
-    enable = true,
-    lookahead = true,
-    keymaps = {
-      ['aa'] = '@parameter.outer',
-      ['ia'] = '@parameter.inner',
-      ['af'] = '@function.outer',
-      ['if'] = '@function.inner',
-      ['ac'] = '@class.outer',
-      ['ic'] = '@class.inner',
-    },
-  },
-  move = {
-    enable = true,
-    set_jumps = true,
-    goto_next_start = {
-      [']m'] = '@function.outer',
-      [']]'] = '@class.outer',
-    },
-    goto_next_end = {
-      [']M'] = '@function.outer',
-      [']['] = '@class.outer',
-    },
-    goto_previous_start = {
-      ['[m'] = '@function.outer',
-      ['[['] = '@class.outer',
-    },
-    goto_previous_end = {
-      ['[M'] = '@function.outer',
-      ['[]'] = '@class.outer',
-    },
-  },
-  swap = {
-    enable = true,
-    swap_next = {
-      ['<leader>a'] = '@parameter.inner',
-    },
-    swap_previous = {
-      ['<leader>A'] = '@parameter.inner',
-    },
-  },
+  select = { lookahead = true },
+  move = { set_jumps = true },
 })
+
+for lhs, query in pairs({
+  ['aa'] = '@parameter.outer',
+  ['ia'] = '@parameter.inner',
+  ['af'] = '@function.outer',
+  ['if'] = '@function.inner',
+  ['ac'] = '@class.outer',
+  ['ic'] = '@class.inner',
+}) do
+  vim.keymap.set({ 'x', 'o' }, lhs, function()
+    require('nvim-treesitter-textobjects.select').select_textobject(query, 'textobjects')
+  end, { desc = 'Select ' .. query })
+end
+
+for lhs, move in pairs({
+  [']m'] = { 'goto_next_start', '@function.outer' },
+  [']]'] = { 'goto_next_start', '@class.outer' },
+  [']M'] = { 'goto_next_end', '@function.outer' },
+  [']['] = { 'goto_next_end', '@class.outer' },
+  ['[m'] = { 'goto_previous_start', '@function.outer' },
+  ['[['] = { 'goto_previous_start', '@class.outer' },
+  ['[M'] = { 'goto_previous_end', '@function.outer' },
+  ['[]'] = { 'goto_previous_end', '@class.outer' },
+}) do
+  vim.keymap.set({ 'n', 'x', 'o' }, lhs, function()
+    require('nvim-treesitter-textobjects.move')[move[1]](move[2], 'textobjects')
+  end, { desc = move[1] .. ' ' .. move[2] })
+end
+
+vim.keymap.set('n', '<leader>a', function()
+  require('nvim-treesitter-textobjects.swap').swap_next('@parameter.inner')
+end, { desc = 'Swap with next parameter' })
+vim.keymap.set('n', '<leader>A', function()
+  require('nvim-treesitter-textobjects.swap').swap_previous('@parameter.inner')
+end, { desc = 'Swap with previous parameter' })
 
 -- [[ Configure LSP ]]
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
