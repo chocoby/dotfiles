@@ -1,4 +1,5 @@
 [tools]
+"github:chocoby/boodo" = "latest"
 "github:chocoby/timeout" = "latest"
 go = "latest"
 "go:gotest.tools/gotestsum" = "latest"
