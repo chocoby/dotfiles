@@ -1,4 +1,8 @@
 .alacritty.toml
+.claude/.omc
 .claude/commands/notify.sh
+.claude/output-styles/concise-with-decisions.md
+.claude/rules
+.claude/statusline.py
 .codex/notify.sh
-.claude/rules/pstack-models.md
+.zsh/peco-sources
