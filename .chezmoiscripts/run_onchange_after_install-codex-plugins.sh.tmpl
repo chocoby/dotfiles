@@ -1,0 +1,10 @@
+{{ if lookPath "codex" -}}
+#!/bin/sh
+
+set -eu
+
+codex plugin marketplace add michael-denyer/pstack-claude
+codex plugin marketplace add DietrichGebert/ponytail
+codex plugin add pstack@pstack-claude
+codex plugin add ponytail@ponytail
+{{ end -}}
