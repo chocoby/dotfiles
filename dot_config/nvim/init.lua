@@ -278,10 +278,16 @@ vim.keymap.set('n', '<leader>f/', telescope_live_grep_open_files, { desc = '[F]i
 vim.keymap.set('n', '<leader>fs', require('telescope.builtin').builtin, { desc = '[F]ind [S]elect Telescope' })
 vim.keymap.set('n', '<leader>gf', require('telescope.builtin').git_files, { desc = 'Search [G]it [F]iles' })
 vim.keymap.set('n', '<leader>ff', require('telescope.builtin').find_files, { desc = '[F]ind [F]iles' })
+vim.keymap.set('n', '<leader>fF', function()
+  require('telescope.builtin').find_files {
+    cwd = vim.fs.root(0, '.git') or vim.fn.getcwd(),
+    no_ignore = true,
+  }
+end, { desc = '[F]ind [F]iles from Git root including ignored files' })
 vim.keymap.set('n', '<leader>fh', require('telescope.builtin').help_tags, { desc = '[F]ind [H]elp' })
 vim.keymap.set('n', '<leader>fw', require('telescope.builtin').grep_string, { desc = '[F]ind current [W]ord' })
 vim.keymap.set('n', '<leader>fg', require('telescope.builtin').live_grep, { desc = '[F]ind by [G]rep' })
-vim.keymap.set('n', '<leader>fG', ':LiveGrepGitRoot<cr>', { desc = '[F]ind by [G]rep on Git Root' })
+vim.keymap.set('n', '<leader>fG', ':LiveGrepGitRoot<cr>', { desc = '[F]ind by [G]rep from Git root including ignored files' })
 vim.keymap.set('n', '<leader>fd', require('telescope.builtin').diagnostics, { desc = '[F]ind [D]iagnostics' })
 vim.keymap.set('n', '<leader>fr', require('telescope.builtin').resume, { desc = '[F]ind [R]esume' })
 vim.keymap.set('n', '<leader>fb', require('telescope.builtin').buffers, { desc = '[F]ind [B]uffer' })
@@ -328,8 +334,7 @@ require("autoclose").setup()
 -- See `:help telescope` and `:help telescope.setup()`
 require('telescope').setup {
   defaults = {
-    -- Include hidden and gitignored files in live_grep / grep_string.
-    -- Only `.git/` itself is excluded.
+    -- Search hidden files while respecting ignore rules.
     vimgrep_arguments = {
       'rg',
       '--color=never',
@@ -339,7 +344,6 @@ require('telescope').setup {
       '--column',
       '--smart-case',
       '--hidden',
-      '--no-ignore',
       '--glob',
       '!.git/',
     },
@@ -354,12 +358,9 @@ require('telescope').setup {
     },
   },
   pickers = {
-    -- find_files ignores vimgrep_arguments, so mirror the same policy here:
-    -- include hidden and gitignored files, excluding only `.git/` itself.
     find_files = {
       hidden = true,
-      no_ignore = true,
-      file_ignore_patterns = { '^%.git/' },
+      file_ignore_patterns = { '^%.git/', '/%.git/' },
     },
   },
 }
@@ -370,6 +371,7 @@ pcall(require('telescope').load_extension, 'fzf')
 -- Telescope live_grep in git root
 vim.api.nvim_create_user_command('LiveGrepGitRoot', function()
   require('telescope.builtin').live_grep {
+    additional_args = { '--no-ignore' },
     search_dirs = { vim.fs.root(0, '.git') or vim.fn.getcwd() },
   }
 end, {})
