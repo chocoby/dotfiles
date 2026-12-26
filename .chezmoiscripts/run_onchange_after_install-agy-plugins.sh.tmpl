@@ -1,0 +1,13 @@
+{{ if lookPath "agy" -}}
+#!/bin/sh
+
+set -eu
+
+if ! command -v npx >/dev/null 2>&1 && [ -d "$HOME/.local/share/mise/shims" ]; then
+    PATH="$HOME/.local/share/mise/shims:$PATH"
+    export PATH
+fi
+
+npx --yes open-pstack@latest --only agy
+agy plugin install https://github.com/DietrichGebert/ponytail
+{{ end -}}

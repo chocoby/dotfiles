@@ -1,0 +1,3 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := .chezmoi.stdin | trim | default "{}" | mustFromJson -}}
+{{ $current | setValueAtPath "agentMode" "auto" | toPrettyJson -}}
