@@ -1,3 +1,6 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- $current := .chezmoi.stdin | trim | default "{}" | mustFromJson -}}
-{{ $current | setValueAtPath "agentMode" "auto" | toPrettyJson -}}
+{{- if not (kindIs "map" (get $current "statusLine")) -}}
+{{-   $current = $current | setValueAtPath "statusLine" (dict) -}}
+{{- end -}}
+{{ $current | setValueAtPath "agentMode" "auto" | setValueAtPath "statusLine.type" "command" | setValueAtPath "statusLine.command" "~/.gemini/antigravity-cli/statusline.sh" | toPrettyJson -}}
