@@ -3,5 +3,8 @@ CLAUDE.md
 AGENTS.md
 install.sh
 mise.toml
+flake.nix
+flake.lock
+nix/
 git/
 test/

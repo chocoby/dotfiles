@@ -5,4 +5,13 @@
 .claude/rules
 .claude/statusline.py
 .codex/notify.sh
+.local/bin/diff-highlight
+.local/bin/ghq
+.local/bin/mise
+.local/bin/nvim
+.local/bin/starship
+.local/bin/tree-sitter
 .zsh/peco-sources
+local/AppImage/nvim
+local/AppImage/nvim.appimage
+local/bin/nvim

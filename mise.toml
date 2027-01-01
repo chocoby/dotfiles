@@ -10,6 +10,11 @@ run = "bash ~/.local/scripts/system-update.sh"
 description = "Update dotfiles via chezmoi"
 run = "chezmoi update"
 
+[tasks."update:nix"]
+description = "Update Nix flake.lock and apply packages"
+dir = "{{config_root}}"
+run = ["nix flake update", "chezmoi apply"]
+
 [tasks."update:tools"]
 description = "Update mise-managed tools and prune unused versions"
 run = ["mise upgrade", "mise prune --yes"]

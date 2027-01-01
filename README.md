@@ -17,6 +17,12 @@ Update system packages, dotfiles, mise tools:
 mise run update-all
 ```
 
+Update Nix flake inputs (`flake.lock`) and apply CLI packages:
+
+```sh
+mise run update:nix
+```
+
 ## Git hooks
 
 - **prepare-commit-msg** : Add an issue id to commit comment from parsed branch name with [buranko](https://github.com/chocoby/buranko)

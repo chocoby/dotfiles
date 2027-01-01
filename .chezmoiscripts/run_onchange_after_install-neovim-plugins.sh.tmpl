@@ -2,12 +2,18 @@
 
 set -ex
 
-{{ if eq .chezmoi.os "linux" -}}
 # chezmoi runs scripts in a non-login shell, so ~/.zprofile PATH is not applied.
 {{ template "prepend-path.sh" -}}
+prepend_path "/nix/var/nix/profiles/default/bin"
+prepend_path "$HOME/.nix-profile/bin"
 prepend_path "$HOME/.local/bin"
 prepend_path "$HOME/local/bin"
 export PATH
+
+{{ if eq .chezmoi.os "linux" -}}
+if [ -e "$HOME/.nix-profile/lib/locale/locale-archive" ]; then
+    export LOCALE_ARCHIVE="$HOME/.nix-profile/lib/locale/locale-archive"
+fi
 {{ end -}}
 
 # Runs after apply so that ~/.config/nvim/init.lua is in place to bootstrap lazy.nvim.
