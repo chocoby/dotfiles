@@ -31,7 +31,7 @@ jobs:
         shell: zsh -l {0}
         run: |
           set -euo pipefail
-          chezmoi verify
+          chezmoi verify --source "${{ github.workspace }}"
           missing=()
           for c in chezmoi diff-highlight fzf gcloud gh ghq jq mise mole nix nvim rg starship tmux tree-sitter zsh; do
             whence -p "$c" >/dev/null || missing+=("$c")
