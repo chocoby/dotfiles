@@ -14,9 +14,12 @@ tar -c -C "${SRC_DIR}" --exclude=./.git --exclude=./.omc . | tar -x -C "${DEST_D
 
 "${DEST_DIR}/install.sh"
 
+PATH="${HOME}/.nix-profile/bin:/nix/var/nix/profiles/default/bin:${PATH}"
+export PATH
+
 exec zsh -l -s <<'EOF'
 missing=()
-for c in chezmoi diff-highlight fzf gh ghq jq mise nvim rg starship tmux tree-sitter; do
+for c in chezmoi diff-highlight fzf gcloud gh ghq jq mise nix nvim rg starship tmux tree-sitter zsh; do
   whence -p $c >/dev/null || missing+=($c)
 done
 for f in \

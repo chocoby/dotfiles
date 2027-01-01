@@ -1,0 +1,23 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+
+set -ex
+set -o pipefail
+
+{{ template "prepend-path.sh" -}}
+prepend_path "/nix/var/nix/profiles/default/bin"
+prepend_path "$HOME/.nix-profile/bin"
+export PATH
+
+# Set Nix-managed zsh as the default login shell
+ZSH_PATH="$(command -v zsh)"
+if ! grep -qxF "$ZSH_PATH" /etc/shells; then
+    echo "$ZSH_PATH" | sudo tee -a /etc/shells >/dev/null
+fi
+
+CURRENT_USER="$(id -un)"
+if [ "$(getent passwd "$CURRENT_USER" | cut -d: -f7)" != "$ZSH_PATH" ]; then
+    sudo chsh -s "$ZSH_PATH" "$CURRENT_USER"
+fi
+
+{{ end -}}

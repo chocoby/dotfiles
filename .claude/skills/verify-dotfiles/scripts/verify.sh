@@ -18,9 +18,10 @@ fast_dest() { echo "${TMPDIR:-/tmp}/verify-dotfiles-$1"; }
 
 # Run a command in the container as the ubuntu user, in a login zsh with
 # ~/.zshrc loaded, the way a user's terminal would.
+NIX_PATH_PREFIX='PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"'
 in_shell() {
 	c="$1"; shift
-	docker exec "$c" zsh -l -c 'source ~/.zshrc >/dev/null 2>&1; eval "$1"' zsh "$*"
+	docker exec "$c" sh -c "${NIX_PATH_PREFIX} exec zsh -l -c 'source ~/.zshrc >/dev/null 2>&1; eval \"\$1\"' zsh \"\$1\"" sh "$*"
 }
 
 cmd="${1:-}"; [ $# -gt 0 ] && shift
@@ -30,7 +31,8 @@ launch)
 	c="$(container "$id")"; ev="$(evidence "$id")"
 	mkdir -p "$ev"
 	docker build -t "$IMAGE" "$SRC/test" >"$ev/build.log" 2>&1 || die "image build failed, see $ev/build.log"
-	docker run -d --name "$c" --label verify-dotfiles=1 \
+	# shellcheck disable=SC2086
+	docker run -d --name "$c" --label verify-dotfiles=1 ${VERIFY_DOCKER_ARGS:-} \
 		-v "$SRC:/src:ro" --entrypoint sleep "$IMAGE" infinity >/dev/null
 	echo "run-id: $id"
 	echo "evidence: $ev"
@@ -64,17 +66,17 @@ sh)
 	;;
 tui-start)
 	id="${1:-}"; need_id "$id"
-	docker exec "$(container "$id")" tmux new-session -d -s "$SESSION" -x 160 -y 40 zsh -l
+	docker exec "$(container "$id")" sh -c "${NIX_PATH_PREFIX} exec tmux new-session -d -s \"\$1\" -x 160 -y 40 zsh -l" sh "$SESSION"
 	;;
 keys)
 	id="${1:-}"; need_id "$id"; shift
-	docker exec "$(container "$id")" tmux send-keys -t "$SESSION" "$@"
+	docker exec "$(container "$id")" sh -c "s=\"\$1\"; shift; ${NIX_PATH_PREFIX} exec tmux send-keys -t \"\$s\" \"\$@\"" sh "$SESSION" "$@"
 	;;
 capture)
 	id="${1:-}"; need_id "$id"; name="${2:?missing <name>}"
 	out="$(evidence "$id")/$name.txt"
 	mkdir -p "$(dirname "$out")"
-	docker exec "$(container "$id")" tmux capture-pane -p -t "$SESSION" >"$out"
+	docker exec "$(container "$id")" sh -c "${NIX_PATH_PREFIX} exec tmux capture-pane -p -t \"\$1\"" sh "$SESSION" >"$out"
 	cat "$out"
 	;;
 save)
