@@ -1,26 +1,23 @@
 ---
 name: verify-dotfiles
-description: Prove a change to these chezmoi dotfiles works by applying them to a fresh Ubuntu 26.04 container (or a scratch destination) and driving the result as a user would - login zsh, git, Neovim, tmux, Claude Code config. Use before committing or claiming a dotfiles change works, and whenever a chezmoi apply, install script, or shell/tool config needs end-to-end proof.
+description: Prove a change to these Nix Home Manager dotfiles works by applying them to a fresh Ubuntu 26.04 container and driving the result as a user would - login zsh, git, Neovim, tmux, Claude Code / Codex / Antigravity CLI config. Use before committing or claiming a dotfiles change works, and whenever a Nix module, install script, or shell/tool config needs end-to-end proof.
 ---
 
 # Verify dotfiles
 
-The "app" is this chezmoi source directory. A user touches it by running `install.sh` (`chezmoi init --apply`) on a machine, then living in the resulting login shell and tools. Verification reproduces that on a disposable target and drives the result.
+The "app" is this Nix Flakes + Home Manager dotfiles repo. A user touches it by running `install.sh` on a machine, then living in the resulting login shell and tools. Verification reproduces that on a disposable Ubuntu 26.04 container and drives the result.
 
 All commands run from the repo root through the helper `.claude/skills/verify-dotfiles/scripts/verify.sh` (below: `V=.claude/skills/verify-dotfiles/scripts/verify.sh`).
 
 ## Never touch the live machine
 
-The host `$HOME` is the user's real environment. Never verify with a bare `chezmoi apply` on the host: it runs the `run_onchange_*` scripts (`sudo apt`, `chsh`, downloads) and overwrites live config. Verify only in a container or a scratch destination that this run created.
+The host `$HOME` is the user's real environment. Never verify by running `./install.sh` or `home-manager switch` directly on the host during testing. Verify only in a container that this run created.
 
-## Two targets
+## Target
 
 | Target | Covers | Cost |
 | --- | --- | --- |
-| **Container** (`launch`) | The real user path: `test/entrypoint.sh` -> `install.sh` -> `chezmoi init --apply` on bare Ubuntu, including every Linux `run_onchange_*` script. Then drive the shell and tools. | about 1 min with a cached image (measured), longer on a cold build; network-heavy |
-| **Scratch** (`fast`) | Template rendering, file mapping (`dot_`, `private_`, `executable_`, `modify_`), target modes. `--exclude scripts`: no packages, no plugins. | seconds |
-
-Use scratch for file and template changes, and the container for anything touching `.chezmoiscripts/`, `install.sh`, `test/`, PATH, or tool behavior. Scratch is a stand-in: never report a script, package, or tool behavior as verified from it.
+| **Container** (`launch`) | The real user path: `test/entrypoint.sh` -> `install.sh` -> Nix + `home-manager switch` on bare Ubuntu 26.04, including activation scripts (mutable agent configs, Neovim plugins) and login shell setup. Then drive the shell and tools. | about 2-3 min; network-heavy |
 
 ## Launch
 

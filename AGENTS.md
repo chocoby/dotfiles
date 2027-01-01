@@ -1,18 +1,20 @@
-# Chezmoi Dotfiles
+# Nix Dotfiles
 
-This repository is the chezmoi **source directory** (`~/.local/share/chezmoi`).
-Editing files here does NOT affect `$HOME` until `chezmoi apply` is run.
+This repository manages dotfiles and CLI packages with **Nix Flakes**, **Home Manager**, and **nix-darwin** (macOS).
+Editing files here does NOT affect `$HOME` until `./install.sh` (or `home-manager switch` / `darwin-rebuild switch`) is run.
 
-## File naming conventions
+## Repository layout
 
-- `dot_foo` → `~/.foo` (e.g. `dot_claude/CLAUDE.md` → `~/.claude/CLAUDE.md`)
-- `executable_foo` → adds `chmod +x`
-- `private_foo` → enforces `0600` permissions
-- `*.tmpl` → Go template, rendered at apply time
+- `flake.nix` / `flake.lock` — flake inputs (`nixpkgs`, `home-manager`, `nix-darwin`, `tmux-loadavg`) and system/home outputs
+- `nix/packages.nix` — cross-platform CLI packages
+- `nix/darwin/` — macOS system & Homebrew configuration (`nix-darwin`)
+- `nix/home/` — Home Manager modules (`shell`, `git`, `tmux`, `editor`, `scripts`, `agents`)
+- `nix/lib/merge-agent-configs.py` — atomic merger for mutable Claude Code, Codex, and Antigravity CLI configs (`0600` preserved where required)
+- `config/` — static dotfiles referenced by Home Manager modules
 
 ## Workflow
 
-1. Edit the source file under this repo
-2. `chezmoi diff` to preview what will change in `$HOME`
-3. `chezmoi apply` to materialize the change
-4. Verify the applied file works, then commit
+1. Edit Nix modules under `nix/` or static config files under `config/`
+2. Verify evaluation with `nix flake check` (and Linux E2E with `verify-dotfiles` / `mise run test`)
+3. Apply changes with `./install.sh` (or `home-manager switch --impure --flake .#default-<system>` / `sudo darwin-rebuild switch --impure --flake .#default`)
+4. Verify the applied environment works, then commit

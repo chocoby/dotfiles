@@ -7,13 +7,14 @@ description = "Update system packages"
 run = "bash ~/.local/scripts/system-update.sh"
 
 [tasks."update:dotfiles"]
-description = "Update dotfiles via chezmoi"
-run = "chezmoi update"
+description = "Pull latest dotfiles and apply via nix-darwin / Home Manager"
+dir = "{{config_root}}"
+run = ["git pull --ff-only", "./install.sh"]
 
 [tasks."update:nix"]
-description = "Update Nix flake.lock and apply packages"
+description = "Update Nix flake.lock and apply configuration"
 dir = "{{config_root}}"
-run = ["nix flake update", "chezmoi apply"]
+run = ["nix flake update", "./install.sh"]
 
 [tasks."update:tools"]
 description = "Update mise-managed tools and prune unused versions"
@@ -34,7 +35,7 @@ run = [
 ]
 
 [tasks.test]
-description = "Verify 'chezmoi apply' end to end on Linux in Docker"
+description = "Verify dotfiles end to end on Linux in Docker"
 dir = "{{config_root}}"
 run = """
 set -eu
@@ -43,7 +44,7 @@ if [ -n "${DOCKER_PLATFORM:-}" ]; then
     platform_opt="--platform ${DOCKER_PLATFORM}"
 fi
 # shellcheck disable=SC2086
-docker build $platform_opt -t chezmoi-dotfiles-test test
+docker build $platform_opt -t nix-dotfiles-test test
 # shellcheck disable=SC2086
-docker run --rm $platform_opt -v "{{config_root}}:/src:ro" chezmoi-dotfiles-test
+docker run --rm $platform_opt -v "{{config_root}}:/src:ro" nix-dotfiles-test
 """

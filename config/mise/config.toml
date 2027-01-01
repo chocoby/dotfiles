@@ -1,0 +1,30 @@
+[tools]
+"github:chocoby/boodo" = "latest"
+"github:chocoby/timeout" = "latest"
+go = "latest"
+"go:gotest.tools/gotestsum" = "latest"
+node = "lts"
+pnpm = "latest"
+ruby = "latest"
+
+[tasks.update-all]
+description = "Update system packages, dotfiles, mise tools, and Neovim plugins"
+run = '''
+dir="${DOTFILES_DIR:-}"
+if [ -z "$dir" ]; then
+  for d in "$HOME/src/github.com/chocoby/dotfiles" "$HOME/.local/share/dotfiles"; do
+    if [ -f "$d/flake.nix" ]; then
+      dir="$d"
+      break
+    fi
+  done
+fi
+if [ -z "$dir" ]; then
+  echo "dotfiles directory not found; set DOTFILES_DIR" >&2
+  exit 1
+fi
+mise -C "$dir" run update-all
+'''
+
+[settings]
+idiomatic_version_file_enable_tools = []

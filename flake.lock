@@ -1,5 +1,45 @@
 {
   "nodes": {
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798734104,
+        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nix-darwin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798434492,
+        "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798263493,
@@ -18,7 +58,26 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "home-manager": "home-manager",
+        "nix-darwin": "nix-darwin",
+        "nixpkgs": "nixpkgs",
+        "tmux-loadavg": "tmux-loadavg"
+      }
+    },
+    "tmux-loadavg": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796691113,
+        "narHash": "sha256-tbzFTabyCch30Y9jYa6vymo7BAptXv06njwgKGeufH0=",
+        "owner": "chocoby",
+        "repo": "tmux-loadavg",
+        "rev": "521029455ed9f0a66ada9070d1304e62719ada04",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chocoby",
+        "repo": "tmux-loadavg",
+        "type": "github"
       }
     }
   },

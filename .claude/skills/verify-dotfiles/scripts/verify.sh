@@ -6,7 +6,7 @@
 set -eu
 
 SRC="$(cd -P -- "$(dirname -- "$0")/../../../.." && pwd -P)"
-IMAGE=chezmoi-dotfiles-test
+IMAGE=nix-dotfiles-test
 EVIDENCE_ROOT="${HOME}/.local/state/verify-dotfiles"
 SESSION=verify
 
@@ -55,10 +55,9 @@ doctor)
 	[ "$(cat "$(evidence "$id")/install.exit" 2>/dev/null)" = 0 ] || die "install did not finish with exit 0"
 	echo "source:  $SRC ($(git -C "$SRC" rev-parse --short HEAD)$(git -C "$SRC" diff --quiet HEAD || echo ', dirty'))"
 	# The install copied /src at launch; edits made since then are not applied.
-	docker exec "$c" diff -rq --no-dereference --exclude=.git --exclude=.omc /src /home/ubuntu/.local/share/chezmoi >/dev/null \
-		|| die "source changed since launch; cleanup and launch again (see: docker exec $c diff -rq --no-dereference --exclude=.git --exclude=.omc /src /home/ubuntu/.local/share/chezmoi)"
-	in_shell "$c" 'echo "login:   $(getent passwd ubuntu | cut -d: -f7)"; echo "chezmoi: $(chezmoi --version | cut -d, -f1)"'
-	if in_shell "$c" 'chezmoi verify' >/dev/null 2>&1; then echo "verify:  all targets match"; else echo "verify:  targets drifted (run: verify.sh sh $id 'chezmoi diff')"; fi
+	docker exec "$c" diff -rq --no-dereference --exclude=.git --exclude=.omc /src /home/ubuntu/.local/share/dotfiles >/dev/null \
+		|| die "source changed since launch; cleanup and launch again (see: docker exec $c diff -rq --no-dereference --exclude=.git --exclude=.omc /src /home/ubuntu/.local/share/dotfiles)"
+	in_shell "$c" 'echo "login:   $(getent passwd ubuntu | cut -d: -f7)"; echo "nix:     $(nix --version)"; echo "hm:      $(home-manager --version)"'
 	;;
 sh)
 	id="${1:-}"; need_id "$id"; shift

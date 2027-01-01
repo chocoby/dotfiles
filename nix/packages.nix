@@ -23,7 +23,7 @@ in
   pkgs.tree-sitter
   pkgs.zsh
 ]
-++ pkgs.lib.optionals pkgs.stdenv.isLinux [
+++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
   pkgs.glibcLocales
   pkgs.unzip
   pkgs.wget
