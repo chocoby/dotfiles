@@ -5,10 +5,9 @@
 set -eu
 
 SRC_DIR=/src
-DEST_DIR="${HOME}/.local/share/chezmoi"
+DEST_DIR="${HOME}/.local/share/dotfiles"
 
-# /src is mounted read-only, so copy it to the place chezmoi expects on a real
-# machine. .git and .omc are not needed to apply and only slow the copy down.
+# /src is mounted read-only, so copy it to a writable local checkout.
 mkdir -p "${DEST_DIR}"
 tar -c -C "${SRC_DIR}" --exclude=./.git --exclude=./.omc . | tar -x -C "${DEST_DIR}"
 
@@ -19,11 +18,21 @@ export PATH
 
 exec zsh -l -s <<'EOF'
 missing=()
-for c in chezmoi diff-highlight fzf gcloud gh ghq jq mise nix nvim rg starship tmux tree-sitter zsh; do
+for c in diff-highlight fzf gcloud gh ghq home-manager jq mise nix nvim rg starship tmux tree-sitter zsh; do
   whence -p $c >/dev/null || missing+=($c)
 done
 for f in \
-  ~/.config/tmux/plugins/{tmux-sensible,tmux-resurrect,tmux-loadavg} \
+  ~/.zprofile \
+  ~/.zshrc \
+  ~/.config/git/config \
+  ~/.config/tmux/tmux.conf \
+  ~/.config/nvim/init.lua \
+  ~/.claude/CLAUDE.md \
+  ~/.claude/settings.json \
+  ~/.codex/AGENTS.md \
+  ~/.codex/config.toml \
+  ~/.codex/hooks.json \
+  ~/.gemini/antigravity-cli/settings.json \
   ~/.local/share/nvim/site/parser/{go,lua,tsx,javascript,typescript,ruby,bash,markdown,markdown_inline}.so
 do
   [[ -e $f ]] || missing+=($f)
