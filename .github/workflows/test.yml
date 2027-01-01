@@ -1,0 +1,49 @@
+name: Test Dotfiles
+
+on:
+  pull_request:
+
+jobs:
+  linux:
+    name: E2E Install (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run Ubuntu 26.04 container E2E test
+        run: |
+          docker build -t chezmoi-dotfiles-test test
+          docker run --rm -v "${{ github.workspace }}:/src:ro" chezmoi-dotfiles-test
+
+  macos:
+    name: E2E Install (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: NixOS/nix-installer-action@v1.1.1
+        with:
+          extra-conf: |
+            experimental-features = nix-command flakes
+      - name: Check Nix flake
+        run: nix flake check
+      - name: Run install.sh
+        run: ./install.sh
+      - name: Verify installed tools and config
+        shell: zsh -l {0}
+        run: |
+          set -euo pipefail
+          chezmoi verify
+          missing=()
+          for c in chezmoi diff-highlight fzf gcloud gh ghq jq mise mole nix nvim rg starship tmux tree-sitter zsh; do
+            whence -p "$c" >/dev/null || missing+=("$c")
+          done
+          for f in \
+            ~/.config/tmux/plugins/{tmux-sensible,tmux-resurrect,tmux-loadavg} \
+            ~/.local/share/nvim/site/parser/{go,lua,tsx,javascript,typescript,ruby,bash,markdown,markdown_inline}.so
+          do
+            [[ -e "$f" ]] || missing+=("$f")
+          done
+          if (( $#missing )); then
+            print -u2 "missing after install: $missing"
+            exit 1
+          fi
+          print "macos install check: ok"
